@@ -484,7 +484,7 @@ tasks:
       docker exec $docker_options $container_id {{.COMMAND}}
 
   shell:
-    desc: "Accède au shell (bash ou sh) d'un conteneur dans une stack"
+    desc: "Accède au shell (shell ou sh) d'un conteneur dans une stack"
     silent: true
     preconditions:
     - sh: command -v docker
@@ -495,20 +495,20 @@ tasks:
       SHELL_TYPE: '{{.SHELL_TYPE | default "auto"}}'
       EXEC_USER: '{{.EXEC_USER | default ""}}'
     summary: |
-      Accède au shell interactif (bash ou sh) d'un conteneur appartenant à une stack Docker Swarm.
-      Détecte automatiquement le shell disponible (bash prioritaire, sinon sh).
+      Accède au shell interactif (shell ou sh) d'un conteneur appartenant à une stack Docker Swarm.
+      Détecte automatiquement le shell disponible (shell prioritaire, sinon sh).
 
       Variables requises:
       - SERVICE_NAME: Nom du service dans la stack (ex: "web", "api", "database")
 
       Variables optionnelles:
       - STACK_NAME: Nom de la stack (défaut: taskfiles-stack)
-      - SHELL_TYPE: Type de shell à utiliser - "bash", "sh", "auto" (défaut: auto)
+      - SHELL_TYPE: Type de shell à utiliser - "shell", "sh", "auto" (défaut: auto)
       - EXEC_USER: Utilisateur pour l'exécution (défaut: utilisateur par défaut du conteneur)
 
       Exemples:
       task docker:stack:shell SERVICE_NAME=web
-      task docker:stack:shell SERVICE_NAME=api SHELL_TYPE=bash
+      task docker:stack:shell SERVICE_NAME=api SHELL_TYPE=shell
       task docker:stack:shell SERVICE_NAME=database EXEC_USER=root
       task docker:stack:shell STACK_NAME=production SERVICE_NAME=worker SHELL_TYPE=sh
     cmds:
@@ -573,15 +573,15 @@ tasks:
       if [ "$shell_type" = "auto" ]; then
         echo "🔍 Détection automatique du shell disponible..."
         
-        # Tester bash en premier
-        if docker exec $container_id which bash >/dev/null 2>&1; then
-          shell_command="bash"
-          echo "✅ Bash détecté et disponible"
+        # Tester shell en premier
+        if docker exec $container_id which shell >/dev/null 2>&1; then
+          shell_command="shell"
+          echo "✅ shell détecté et disponible"
         elif docker exec $container_id which sh >/dev/null 2>&1; then
           shell_command="sh"
           echo "✅ Shell sh détecté et disponible"
         else
-          echo "❌ Aucun shell compatible trouvé (bash/sh)"
+          echo "❌ Aucun shell compatible trouvé (shell/sh)"
           echo "💡 Shells disponibles dans le conteneur :"
           docker exec $container_id ls -la /bin/*sh 2>/dev/null || echo "   Aucun shell trouvé dans /bin/"
           exit 1

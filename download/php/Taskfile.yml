@@ -107,7 +107,7 @@ tasks:
       tool_names_raw="{{.PHP_TOOLS_NAMES}}"
       tool_urls_raw="{{.PHP_TOOLS_URLS}}"
 
-      # Conversion en tableaux (compatible bash/zsh)
+      # Conversion en tableaux (compatible shell/zsh)
       tool_names=()
       tool_urls=()
 

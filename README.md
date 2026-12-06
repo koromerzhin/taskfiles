@@ -44,7 +44,7 @@ Ce projet supporte l'utilisation de variables d'environnement via un
 
 **1. Créer le fichier de configuration** :
 
-```bash
+```shell
     task env:init
 ```
 
@@ -57,7 +57,7 @@ Consultez `.env.example` (variables documentées) et `task env:show` /
 2. **Copier le Taskfile approprié** ou inclure les tâches depuis ce repository
 3. **Exécuter les tâches disponibles**
 
-```bash
+```shell
     # Lister toutes les tâches disponibles
     task --list
 
